@@ -612,13 +612,85 @@
             }
 
 
-            .radio-group {
+                    .radio-group {
 
-                flex-direction: column;
-
-            }
+            flex-direction: column;
 
         }
+
+
+        .checkbox-group {
+
+            flex-direction: column;
+
+        }
+
+    }
+
+
+    .checkbox-group {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+    }
+
+
+    .checkbox-item {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        padding: 8px 12px;
+
+        border: 2px solid #e1e8ed;
+
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+
+        font-size: 0.9rem;
+
+        min-width: 200px;
+
+    }
+
+
+    .checkbox-item:hover {
+
+        background: #f0f4ff;
+
+        border-color: #2a5298;
+
+    }
+
+
+    .checkbox-item input[type="checkbox"] {
+
+        width: 16px;
+
+        height: 16px;
+
+        accent-color: #2a5298;
+
+    }
+
+
+    .checkbox-item input[type="checkbox"]:checked + label {
+
+        color: #1e3c72;
+
+        font-weight: 600;
+
+    }
 
     </style>
 
@@ -689,11 +761,29 @@
 
                     <label for="budget">Бюджет на авто (руб)<span class="required">*</span></label>
 
-                    <div class="budget-input">
+                    <select id="budget" name="Бюджет" required>
 
-                        <input type="number" id="budget" name="Бюджет" required placeholder="Например: 800000" min="0">
+                        <option value="">Выберите бюджет</option>
 
-                    </div>
+                        <option value="до 300000">до 300 000 ₽</option>
+
+                        <option value="300000-500000">300 000 - 500 000 ₽</option>
+
+                        <option value="500000-700000">500 000 - 700 000 ₽</option>
+
+                        <option value="700000-1000000">700 000 - 1 000 000 ₽</option>
+
+                        <option value="1000000-1500000">1 000 000 - 1 500 000 ₽</option>
+
+                        <option value="1500000-2000000">1 500 000 - 2 000 000 ₽</option>
+
+                        <option value="2000000-3000000">2 000 000 - 3 000 000 ₽</option>
+
+                        <option value="свыше 3000000">свыше 3 000 000 ₽</option>
+
+                        <option value="другой">Другой бюджет</option>
+
+                    </select>
 
                 </div>
 
@@ -754,9 +844,72 @@
 
                 <div class="form-group">
 
-                    <label for="brand-model">Марка и модель</label>
+                    <label for="brand">Марка автомобиля</label>
 
-                    <input type="text" id="brand-model" name="Марка и модель" placeholder="Например: Toyota Camry, BMW X5, или оставьте пустым">
+                    <select id="brand" name="Марка" onchange="updateModels()">
+
+                        <option value="">Выберите марку</option>
+
+                        <option value="Toyota">Toyota</option>
+
+                        <option value="BMW">BMW</option>
+
+                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+
+                        <option value="Audi">Audi</option>
+
+                        <option value="Volkswagen">Volkswagen</option>
+
+                        <option value="Hyundai">Hyundai</option>
+
+                        <option value="Kia">Kia</option>
+
+                        <option value="Nissan">Nissan</option>
+
+                        <option value="Mazda">Mazda</option>
+
+                        <option value="Honda">Honda</option>
+
+                        <option value="Ford">Ford</option>
+
+                        <option value="Chevrolet">Chevrolet</option>
+
+                        <option value="Renault">Renault</option>
+
+                        <option value="Skoda">Skoda</option>
+
+                        <option value="Mitsubishi">Mitsubishi</option>
+
+                        <option value="Subaru">Subaru</option>
+
+                        <option value="Lexus">Lexus</option>
+
+                        <option value="Infiniti">Infiniti</option>
+
+                        <option value="Volvo">Volvo</option>
+
+                        <option value="LADA">LADA</option>
+
+                        <option value="УАЗ">УАЗ</option>
+
+                        <option value="ГАЗ">ГАЗ</option>
+
+                        <option value="Другая">Другая марка</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="model">Модель</label>
+
+                    <select id="model" name="Модель" disabled>
+
+                        <option value="">Сначала выберите марку</option>
+
+                    </select>
 
                 </div>
 
@@ -934,7 +1087,29 @@
 
                         <label for="engine-volume">Объем двигателя (л)</label>
 
-                        <input type="number" id="engine-volume" name="Объем двигателя" step="0.1" min="0.5" max="8.0" placeholder="Например: 2.0">
+                        <select id="engine-volume" name="Объем двигателя">
+
+                            <option value="">Выберите объем</option>
+
+                            <option value="до 1.0">до 1.0 л</option>
+
+                            <option value="1.0-1.4">1.0 - 1.4 л</option>
+
+                            <option value="1.4-1.6">1.4 - 1.6 л</option>
+
+                            <option value="1.6-2.0">1.6 - 2.0 л</option>
+
+                            <option value="2.0-2.5">2.0 - 2.5 л</option>
+
+                            <option value="2.5-3.0">2.5 - 3.0 л</option>
+
+                            <option value="3.0-4.0">3.0 - 4.0 л</option>
+
+                            <option value="свыше 4.0">свыше 4.0 л</option>
+
+                            <option value="не важно">Не важно</option>
+
+                        </select>
 
                     </div>
 
@@ -943,7 +1118,27 @@
 
                         <label for="max-mileage">Максимальный пробег (км)<span class="required">*</span></label>
 
-                        <input type="number" id="max-mileage" name="Макс. пробег" required min="0" placeholder="Например: 150000">
+                        <select id="max-mileage" name="Макс. пробег" required>
+
+                            <option value="">Выберите пробег</option>
+
+                            <option value="до 50000">до 50 000 км</option>
+
+                            <option value="до 100000">до 100 000 км</option>
+
+                            <option value="до 150000">до 150 000 км</option>
+
+                            <option value="до 200000">до 200 000 км</option>
+
+                            <option value="до 250000">до 250 000 км</option>
+
+                            <option value="до 300000">до 300 000 км</option>
+
+                            <option value="свыше 300000">свыше 300 000 км</option>
+
+                            <option value="не важно">Не важно</option>
+
+                        </select>
 
                     </div>
 
@@ -959,9 +1154,127 @@
 
                 <div class="form-group">
 
+                    <label for="car-color">Предпочитаемый цвет</label>
+
+                    <select id="car-color" name="Цвет автомобиля">
+
+                        <option value="">Выберите цвет</option>
+
+                        <option value="белый">Белый</option>
+
+                        <option value="черный">Черный</option>
+
+                        <option value="серый">Серый</option>
+
+                        <option value="серебристый">Серебристый</option>
+
+                        <option value="синий">Синий</option>
+
+                        <option value="красный">Красный</option>
+
+                        <option value="зеленый">Зеленый</option>
+
+                        <option value="коричневый">Коричневый</option>
+
+                        <option value="бежевый">Бежевый</option>
+
+                        <option value="желтый">Желтый</option>
+
+                        <option value="не важно">Не важно</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Желаемые опции комфорта</label>
+
+                    <div class="checkbox-group">
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-climate" name="Опции" value="климат-контроль">
+
+                            <label for="option-climate">Климат-контроль</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-heated-seats" name="Опции" value="подогрев сидений">
+
+                            <label for="option-heated-seats">Подогрев сидений</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-leather" name="Опции" value="кожаные сиденья">
+
+                            <label for="option-leather">Кожаные сиденья</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-navigation" name="Опции" value="навигация">
+
+                            <label for="option-navigation">Навигация/GPS</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-parking" name="Опции" value="парктроник">
+
+                            <label for="option-parking">Парктроник</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-camera" name="Опции" value="камера заднего вида">
+
+                            <label for="option-camera">Камера заднего вида</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-cruise" name="Опции" value="круиз-контроль">
+
+                            <label for="option-cruise">Круиз-контроль</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-xenon" name="Опции" value="ксенон">
+
+                            <label for="option-xenon">Ксенон/LED фары</label>
+
+                        </div>
+
+                        <div class="checkbox-item">
+
+                            <input type="checkbox" id="option-sunroof" name="Опции" value="люк">
+
+                            <label for="option-sunroof">Люк в крыше</label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
                     <label for="additional-wishes">Дополнительные пожелания</label>
 
-                    <textarea id="additional-wishes" name="Доп. пожелания" placeholder="Укажите любые дополнительные требования: цвет, комплектация, состояние, документы, история обслуживания, наличие дополнительного оборудования и т.д."></textarea>
+                    <textarea id="additional-wishes" name="Доп. пожелания" placeholder="Укажите любые дополнительные требования: состояние, документы, история обслуживания, наличие дополнительного оборудования и т.д."></textarea>
 
                 </div>
 
@@ -996,6 +1309,116 @@
 
 
     <script>
+
+        // База данных моделей автомобилей
+
+        const carModels = {
+
+            'Toyota': ['Camry', 'Corolla', 'RAV4', 'Highlander', 'Prius', 'Land Cruiser', 'Prado', 'Avensis', 'Auris', 'Yaris'],
+
+            'BMW': ['X1', 'X3', 'X5', 'X6', 'X7', '1 Series', '3 Series', '5 Series', '7 Series', 'Z4'],
+
+            'Mercedes-Benz': ['A-Class', 'C-Class', 'E-Class', 'S-Class', 'GLA', 'GLC', 'GLE', 'GLS', 'CLA', 'CLS'],
+
+            'Audi': ['A1', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'Q3', 'Q5', 'Q7', 'Q8', 'TT'],
+
+            'Volkswagen': ['Polo', 'Golf', 'Jetta', 'Passat', 'Tiguan', 'Touareg', 'Amarok', 'Touran', 'Sharan'],
+
+            'Hyundai': ['Solaris', 'Elantra', 'Sonata', 'Tucson', 'Santa Fe', 'Creta', 'i30', 'i40', 'Genesis'],
+
+            'Kia': ['Rio', 'Cerato', 'Optima', 'Sportage', 'Sorento', 'Picanto', 'Ceed', 'Soul', 'Stinger'],
+
+            'Nissan': ['Almera', 'Sentra', 'Teana', 'X-Trail', 'Qashqai', 'Murano', 'Pathfinder', 'Juke', 'Note'],
+
+            'Mazda': ['Mazda2', 'Mazda3', 'Mazda6', 'CX-3', 'CX-5', 'CX-7', 'CX-9', 'MX-5', 'RX-8'],
+
+            'Honda': ['Civic', 'Accord', 'CR-V', 'HR-V', 'Pilot', 'Fit', 'Insight', 'Ridgeline'],
+
+            'Ford': ['Focus', 'Mondeo', 'Fiesta', 'EcoSport', 'Kuga', 'Explorer', 'Mustang', 'Ranger'],
+
+            'Chevrolet': ['Cruze', 'Malibu', 'Aveo', 'Captiva', 'Tahoe', 'Suburban', 'Camaro', 'Corvette'],
+
+            'Renault': ['Logan', 'Sandero', 'Duster', 'Kaptur', 'Megane', 'Fluence', 'Koleos', 'Scenic'],
+
+            'Skoda': ['Rapid', 'Octavia', 'Superb', 'Fabia', 'Yeti', 'Kodiaq', 'Karoq', 'Scala'],
+
+            'Mitsubishi': ['Lancer', 'ASX', 'Outlander', 'Pajero', 'L200', 'Eclipse Cross', 'Galant'],
+
+            'Subaru': ['Impreza', 'Legacy', 'Outback', 'Forester', 'XV', 'WRX', 'BRZ'],
+
+            'Lexus': ['IS', 'ES', 'GS', 'LS', 'NX', 'RX', 'GX', 'LX', 'CT', 'RC'],
+
+            'Infiniti': ['Q30', 'Q50', 'Q60', 'Q70', 'QX30', 'QX50', 'QX60', 'QX70', 'QX80'],
+
+            'Volvo': ['S60', 'S80', 'S90', 'V40', 'V60', 'V70', 'V90', 'XC40', 'XC60', 'XC90'],
+
+            'LADA': ['Granta', 'Kalina', 'Priora', 'Vesta', 'XRAY', 'Largus', '4x4', 'Niva'],
+
+            'УАЗ': ['Patriot', 'Hunter', 'Pickup', 'Буханка', '469', 'Профи'],
+
+            'ГАЗ': ['Волга', 'Соболь', 'ГАЗель', 'Валдай']
+
+        };
+
+
+        // Функция обновления моделей
+
+        function updateModels() {
+
+            const brandSelect = document.getElementById('brand');
+
+            const modelSelect = document.getElementById('model');
+
+            const selectedBrand = brandSelect.value;
+
+
+            // Очищаем список моделей
+
+            modelSelect.innerHTML = '<option value="">Выберите модель</option>';
+
+
+            if (selectedBrand && carModels[selectedBrand]) {
+
+                modelSelect.disabled = false;
+
+                carModels[selectedBrand].forEach(model => {
+
+                    const option = document.createElement('option');
+
+                    option.value = model;
+
+                    option.textContent = model;
+
+                    modelSelect.appendChild(option);
+
+                });
+
+                // Добавляем опцию "Другая модель"
+
+                const otherOption = document.createElement('option');
+
+                otherOption.value = 'Другая модель';
+
+                otherOption.textContent = 'Другая модель';
+
+                modelSelect.appendChild(otherOption);
+
+            } else if (selectedBrand === 'Другая') {
+
+                modelSelect.disabled = false;
+
+                modelSelect.innerHTML = '<option value="Другая модель">Другая модель</option>';
+
+            } else {
+
+                modelSelect.disabled = true;
+
+                modelSelect.innerHTML = '<option value="">Сначала выберите марку</option>';
+
+            }
+
+        }
+
 
         // Форматирование номера телефона
 
@@ -1122,7 +1545,7 @@
 
             text += "БЮДЖЕТ И РЕГИОН:\n";
 
-            text += "Бюджет: " + (data.Бюджет ? Number(data.Бюджет).toLocaleString('ru-RU') + ' руб.' : '') + "\n";
+            text += "Бюджет: " + (data.Бюджет || 'не указан') + "\n";
 
             text += "Регион поиска: " + (data['Регион поиска'] || '') + "\n\n";
 
@@ -1130,7 +1553,13 @@
 
             text += "ПАРАМЕТРЫ АВТОМОБИЛЯ:\n";
 
-            text += "Марка и модель: " + (data['Марка и модель'] || 'не указана') + "\n";
+            const brand = data.Марка || '';
+
+            const model = data.Модель || '';
+
+            const fullCarName = brand && model ? brand + ' ' + model : (brand || 'не указана');
+
+            text += "Марка и модель: " + fullCarName + "\n";
 
             text += "Год выпуска: с " + (data['Год от'] || '') + " по " + (data['Год до'] || '') + "\n";
 
@@ -1140,15 +1569,37 @@
 
             text += "Тип двигателя: " + (data['Тип двигателя'] || '') + "\n";
 
-            text += "Объем двигателя: " + (data['Объем двигателя'] ? data['Объем двигателя'] + ' л' : 'не указан') + "\n";
+            text += "Объем двигателя: " + (data['Объем двигателя'] || 'не указан') + "\n";
 
-            text += "Максимальный пробег: " + (data['Макс. пробег'] ? Number(data['Макс. пробег']).toLocaleString('ru-RU') + ' км' : '') + "\n\n";
+            text += "Максимальный пробег: " + (data['Макс. пробег'] || 'не указан') + "\n\n";
 
            
 
             text += "ДОПОЛНИТЕЛЬНЫЕ ПОЖЕЛАНИЯ:\n";
 
-            text += (data['Доп. пожелания'] || 'не указаны') + "\n\n";
+            text += "Цвет автомобиля: " + (data['Цвет автомобиля'] || 'не важно') + "\n";
+
+            
+
+            // Получаем отмеченные опции
+
+            const formData = new FormData(document.getElementById('autoSelectionBrief'));
+
+            const selectedOptions = [];
+
+            for (let [key, value] of formData.entries()) {
+
+                if (key === 'Опции') {
+
+                    selectedOptions.push(value);
+
+                }
+
+            }
+
+            text += "Желаемые опции: " + (selectedOptions.length > 0 ? selectedOptions.join(', ') : 'не указаны') + "\n";
+
+            text += "Прочие пожелания: " + (data['Доп. пожелания'] || 'не указаны') + "\n\n";
 
            
 
