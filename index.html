@@ -1613,6 +1613,42 @@
 
     </script>
 
+    <!-- Скрипт для отладки формы (можно удалить в продакшене) -->
+    <script>
+        // Проверка корректности настройки формы при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔍 Проверка настроек формы АвтоВыбор НН...');
+            
+            const form = document.getElementById('autoSelectionBrief');
+            if (form) {
+                console.log('✅ Форма найдена');
+                console.log('📧 Action:', form.action);
+                console.log('📤 Method:', form.method);
+                
+                const fieldsCount = form.querySelectorAll('[name]').length;
+                console.log(`📋 Полей с name: ${fieldsCount}`);
+                
+                const requiredCount = form.querySelectorAll('[required]').length;
+                console.log(`🔒 Обязательных полей: ${requiredCount}`);
+                
+                if (form.action.includes('formspree.io/f/xzzabjgw')) {
+                    console.warn('⚠️ ВНИМАНИЕ: Используется тестовый endpoint Formspree!');
+                    console.warn('📝 Для продакшена замените на свой endpoint');
+                }
+                
+                console.log('✅ Форма готова к отправке');
+            } else {
+                console.error('❌ Форма не найдена!');
+            }
+        });
+
+        // Дополнительная проверка при отправке
+        document.getElementById('autoSelectionBrief').addEventListener('submit', function(e) {
+            console.log('🚀 Отправка формы...');
+            console.log('📦 Данные формы:', new FormData(this));
+        });
+    </script>
+
 </body>
 
 </html>
